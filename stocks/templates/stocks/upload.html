@@ -1,0 +1,55 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="MarketPulse Upload">
+    <meta name="keywords" content="MarketPulse">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Stock Data - MarketPulse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-900">Upload Stock Data</h2>
+          </div>
+          <div class="px-6 py-6">
+            <p class="text-gray-600 mb-6">Upload a CSV file with stock data</p>
+            {% if messages %}
+              {% for message in messages %}
+                <div class="mb-4 rounded-md p-3 {% if message.tags == 'error' %}bg-red-50 text-red-700{% elif message.tags == 'success' %}bg-green-50 text-green-700{% else %}bg-gray-50 text-gray-700{% endif %}">
+                  {{ message|linebreaks }}
+                </div>
+              {% endfor %}
+            {% endif %}
+            <form action="{% url 'upload_csv' %}"
+                  method="post"
+                  enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="mb-6">
+                <label for="{{ form.ticker.id_for_label }}">{{ form.ticker.label }}</label>
+                {% render_field form.ticker class+="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" %}
+                {% if form.ticker.errors %}<div class="text-red-600 text-sm mt-1">{{ form.ticker.errors }}</div>{% endif %}
+              </div>
+              <div class="mb-12">
+                <label for="{{ form.csv_file.id_for_label }}"
+                       class="block text-sm font-medium text-gray-700 mb-2">CSV File</label>
+                {{ form.csv_file|add_class:"w-1/2 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                {% if form.csv_file.errors %}<div class="text-red-600 text-sm mt-1">{{ form.csv_file.errors }}</div>{% endif %}
+              </div>
+              <div class="mb-12">
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

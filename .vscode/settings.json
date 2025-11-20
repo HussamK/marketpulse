@@ -1,0 +1,19 @@
+{
+  "prettier.enable": false,
+  "files.associations": {
+    "**/templates/**/*.html": "django-html"
+  },
+  "[django-html]": {
+    "editor.defaultFormatter": "monosans.djlint",
+    "editor.formatOnSave": true
+  },
+  "[html]": {
+    "editor.defaultFormatter": "monosans.djlint"
+  },
+  "djlint.profile": "django",
+  "djlint.enableLinting": true,
+  "djlint.configPath": "${workspaceFolder}/.djlintrc",
+  "djlint.lintIgnore": [
+    "H031"
+  ]
+}
